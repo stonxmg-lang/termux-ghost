@@ -1,4 +1,4 @@
-# termux-ghost
+# termux-ghost (`bash-ghost`): اقتراحات تلقائية لـ Bash على ترمكس
 
 [English](README.md) | **العربية**
 
@@ -11,6 +11,25 @@
 
 ## التثبيت
 
+### عبر pkg (الأسهل)
+
+اسم الحزمة **`bash-ghost`**، وهي في [مستودع مجتمع ترمكس TUR](https://github.com/termux-user-repository/tur):
+
+```sh
+pkg install tur-repo
+pkg install bash-ghost
+```
+
+أضف هذا السطر إلى `~/.bashrc` ثم افتح جلسة جديدة:
+
+```sh
+[[ $- == *i* ]] && enable -f "$PREFIX/lib/bash/ghost" ghost 2>/dev/null
+```
+
+الإزالة: `pkg uninstall bash-ghost` ثم احذف السطر.
+
+### من المصدر
+
     pkg install git
     git clone https://github.com/stonxmg-lang/termux-ghost
     cd termux-ghost
@@ -18,7 +37,7 @@
 
 ثم افتح جلسة جديدة. يبني السكربت الإضافة على جهازك، ويثبّت `clang` و`make` و`readline` إن لم تكن موجودة.
 
-الإزالة: `./install.sh --uninstall`
+الإزالة: `./install.sh --uninstall`. نفّذه أولًا إذا كنت تنتقل من تثبيت المصدر إلى الحزمة.
 
 ## الاستخدام
 
@@ -66,7 +85,21 @@ ghost ignore '*mysql -p*' '*aws_secret*'
 
 تعمل مع Bash فقط، وليس مع Zsh أو Fish.
 
-جُرّبت على: ترمكس، Android 16، aarch64، Bash 5.3، readline 8.3. لم تُجرَّب بعد على إصدارات أو معماريات أخرى، لكنها تُبنى على جهازك نفسه. إذا تعذّر تحميلها تعمل الصدفة عادي دون اقتراحات.
+جُرّبت على: ترمكس، Android 16، aarch64، Bash 5.3، readline 8.3. بُنيت حزمة `bash-ghost` واختُبرت أيضًا في حاويات ترمكس على aarch64 وarm وi686 وx86_64. لم تُجرَّب على إصدارات أخرى. إذا تعذّر تحميلها تعمل الصدفة عادي دون اقتراحات.
+
+## أسئلة شائعة
+
+**كيف أحصل على zsh-autosuggestions في Bash على ترمكس؟**
+إضافة `zsh-autosuggestions` تعمل في Zsh فقط. في Bash على ترمكس ثبّت `bash-ghost` كما في قسم التثبيت.
+
+**هذه أم ble.sh؟**
+[ble.sh](https://github.com/akinomyoga/ble.sh) محرر أسطر كامل مكتوب بلغة Bash يحل محل Readline، ويضيف تلوين الأوامر وإكمالًا أوسع. أما termux-ghost فتقدّم اقتراحات السجل فقط، بلغة C ومع إبقاء Readline.
+
+**هل ترسل سجل أوامري إلى أي مكان؟**
+لا. تقرأ السجل المحمّل في جلسة Bash فقط، ولا تحتوي على أي كود شبكة.
+
+**لماذا يختلف اسم الحزمة عن اسم المستودع؟**
+يفضّل TUR ألا تبدأ أسماء حزم المجتمع بكلمة `termux` حتى لا تبدو رسمية. الاسمان لمشروع واحد.
 
 ## الاختبارات
 
